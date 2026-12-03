@@ -45,7 +45,8 @@ class Value:
         return out
     
     def tanh(self):
-        out = Value(math.tanh(self.data), (self, ))
+        t = math.tanh(self.data)
+        out = Value(t, (self, ))
 
         def _backward():
             self.grad += (1 - t**2) * out.grad
