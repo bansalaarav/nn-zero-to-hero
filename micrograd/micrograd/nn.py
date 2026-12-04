@@ -10,7 +10,7 @@ class Neuron:
 
     def __call__(self, xs):
         act = sum(wi*xi for wi, xi in zip(self.ws, xs)) + self.b
-        return act.relu() if self.nonlin else act
+        return act.tanh() if self.nonlin else act
 
     def parameters(self):
         return self.ws + [self.b]
